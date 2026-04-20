@@ -1,36 +1,68 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Allison Markovich — portfolio
 
-## Getting Started
+Personal portfolio for [Ally Markovich](https://allisonmarkovich.com) — social media manager, graphic designer, and photographer in Brooklyn, NY.
 
-First, run the development server:
+> *I build social presences for things that need to draw a crowd.*
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+**Live site:** _deploy URL goes here once live on Vercel._
+
+## Built with Claude Code
+
+This site was designed and coded in a single working session with [Claude Code](https://claude.com/claude-code) as the pair-programming partner. Ally directed the creative and product decisions — color palette, typography choices, content, layout feedback, which screenshots to feature — and Claude wrote the code, extracted images from PDF source material, and set up the build.
+
+The transcript is the artifact. Every commit in this repo reflects a concrete piece of back-and-forth direction rather than solo authorship.
+
+## Stack
+
+- **Next.js 16** (App Router)
+- **React 19**
+- **Tailwind CSS v4** (CSS-first config, design tokens in `src/app/globals.css`)
+- **TypeScript**
+- **Vercel** for hosting (free tier)
+
+## Project layout
+
+```
+src/
+  app/
+    page.tsx              Home — composes all sections
+    layout.tsx            Root layout, fonts, metadata
+    globals.css           Design tokens (cream, ink, burnt, forest, taupe)
+    work/[slug]/page.tsx  Case study template
+  components/
+    sections/             One file per home-page section
+    ui/                   Reusable: SectionLabel, Gallery
+  content/                Typed content files (swap to a CMS later if needed)
+  lib/fonts.ts            Font loading (Fraunces / Archivo / Inter Tight / JetBrains Mono)
+public/
+  images/                 Portrait, case-study hero images, galleries
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Run locally
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+npm install
+npm run dev
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Then open [http://localhost:3000](http://localhost:3000).
 
-## Learn More
+## Editing content
 
-To learn more about Next.js, take a look at the following resources:
+All copy and case-study data lives in plain TypeScript files under `src/content/`. No CMS, no backend, no database — edit a file, save, and the site updates.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- `site.ts` — name, email, Calendly URL, social links
+- `caseStudies.ts` — three case studies, their metrics, galleries, post URLs
+- `services.ts` — the three service pillars + pricing line
+- `testimonials.ts` — client quotes
+- `about.ts` — the About section paragraphs
+- `stats.ts` — the big numbers in the Trust bar
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Assets
 
-## Deploy on Vercel
+Images are plain `.png` files under `public/images/`. To add one to a case study gallery, drop the file into `public/images/case-studies/<slug>/` and paste its path into the matching `gallery` entry in `caseStudies.ts`.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+---
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Design direction, brand voice, and business positioning by Ally Markovich.
+Code pair-programmed with Claude (Anthropic).

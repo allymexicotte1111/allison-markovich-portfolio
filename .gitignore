@@ -39,3 +39,14 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Claude Code local settings
+.claude/
+
+# Private project docs — not for public view
+Business Idea Filter*.md
+allison_portfolio_brief.md
+PORTFOLIO.pdf
+
+# macOS screenshot drops at project root (work-in-progress assets)
+Screenshot *.png
